@@ -1,0 +1,19 @@
+# Uploads directory .htaccess
+# Allow access to uploaded files
+
+# Allow all file types
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|pdf)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Prevent PHP execution in uploads directory
+<FilesMatch "\.php$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Enable directory listing for images (optional)
+Options +Indexes
+IndexOptions FancyIndexing
+

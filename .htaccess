@@ -1,0 +1,33 @@
+# React E-commerce Application - Main .htaccess
+# This file should be in the root directory of your shared hosting
+
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Force HTTPS (uncomment when you have SSL certificate)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirect all requests to frontend/dist if file doesn't exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteRule ^(.*)$ /frontend/dist/$1 [L]
+
+# If accessing root, serve index.html from frontend/dist
+RewriteCond %{REQUEST_URI} ^/$
+RewriteRule ^(.*)$ /frontend/dist/index.html [L]
+
+# Prevent directory listing
+Options -Indexes
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+

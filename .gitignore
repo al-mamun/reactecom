@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build outputs
+frontend/dist/
+frontend/build/
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+.env.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log.*
+
+# API - Sensitive files
+api/config.php
+api/uploads/*
+!api/uploads/.htaccess
+!api/uploads/.gitkeep
+
+# Database
+*.sql
+*.db
+*.sqlite
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+.cache/
+
+# PHP
+vendor/
+composer.lock
+
+# WAMP/XAMPP specific
+wamp/
+xampp/
+
